@@ -41,6 +41,17 @@ Open [the local preview](http://127.0.0.1:8000/). The course uses plain HTML, CS
 
 ## Publishing
 
-GitHub Pages should serve the root of `main`. The `.nojekyll` file preserves the static layout. When changing the public address, update canonical URLs, language alternates, social previews, sitemap entries and sharing links together.
+GitHub Pages publishes the root of [`gh-pages`](https://github.com/mondiversi/mondiversi-gold/tree/gh-pages). Each push to this branch updates the live course. Track the deployment under [Actions](https://github.com/mondiversi/mondiversi-gold/actions).
+
+For changes made on `main`, check the course locally and publish the reviewed commit with a fast-forward push.
+
+```sh
+git switch main
+git pull --ff-only
+python scripts/check_site.py
+git push origin main:gh-pages
+```
+
+If the branches have diverged, review and merge the changes before publishing. The `.nojekyll` file preserves the static layout. When moving the site, update canonical URLs, language alternates, social previews, sitemap entries and sharing links together.
 
 Course by [Mondiversi](https://www.mondiversi.me/). Original contributors retain their respective rights.
