@@ -1,0 +1,12 @@
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
+.env*
+*.sql
+*.bak
+*.zip
+*.ods
+*.xlsx
+__pycache__/
+node_modules/
