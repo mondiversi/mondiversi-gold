@@ -104,7 +104,7 @@ const url=(r,share=false)=>{
  const [k,v,a]=r.split('/');
  const base=(share&&location.protocol==='file:')?new URL('https://mondiversi.github.io/mondiversi-gold/'):root;
  if(k==='lezione'&&bySlug[v]&&(share||location.protocol!=='file:'))return new URL(`fa/${v}.html${a?'#'+a:''}`,base).href;
- return new URL('fa/index.html'+(r==='corso'?'':'#'+r),base).href
+ return new URL('fa/index.html'+(r==='corso'?'':'#'+goldLanguage.encodeRoute(r)),base).href
 };
 const link=(r,txt,cls='')=>`<a href="${e(url(r))}" data-go="${e(r)}" class="${cls}">${txt}</a>`;
 const load=()=>{try{return JSON.parse(ls?.getItem('gold-v2'))||{}}catch{return {}}};
@@ -348,7 +348,7 @@ function filter(){
 function readUrl(){
  let hash=location.hash.substring(1),file=location.pathname.split('/').at(-1).replace(/\.html$/,'');
  if(bySlug[file])return 'lezione/'+file+(hash?'/'+hash:'');
- return hash||'corso'
+ return goldLanguage.decodeRoute(hash)||'corso'
 }
 function render(r,y=0){
  let [k,v,a]=r.split('/');

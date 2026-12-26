@@ -8,17 +8,17 @@ How much fine gold does a coin contain? What can a caliper or a density measurem
 
 ## Start with an object
 
-- [Test a coin](https://mondiversi.github.io/mondiversi-gold/en/verificare-una-moneta.html) and compare its weight and dimensions with the reference specifications.
-- [Test a bullion bar](https://mondiversi.github.io/mondiversi-gold/en/verificare-un-lingotto.html) and record what the packaging allows you to measure.
-- [Explore the tools](https://mondiversi.github.io/mondiversi-gold/en/strumenti-per-verificare-oro-e-argento.html) and find printable accessories for calipers and magnets.
-- [Open the lab](https://mondiversi.github.io/mondiversi-gold/en/index.html#laboratorio) to experiment with prices, density and fine metal content.
-- [Browse the resources](https://mondiversi.github.io/mondiversi-gold/en/index.html#allegati) for ten spreadsheets and four 3D model folders.
+- [Test a coin](https://mondiversi.github.io/mondiversi-gold/en/how-to-test-a-coin.html) and compare its weight and dimensions with the reference specifications.
+- [Test a bullion bar](https://mondiversi.github.io/mondiversi-gold/en/how-to-test-a-bullion-bar.html) and record what the packaging allows you to measure.
+- [Explore the tools](https://mondiversi.github.io/mondiversi-gold/en/gold-and-silver-testing-tools.html) and find printable accessories for calipers and magnets.
+- [Open the lab](https://mondiversi.github.io/mondiversi-gold/en/index.html#lab) to experiment with prices, density and fine metal content.
+- [Browse the resources](https://mondiversi.github.io/mondiversi-gold/en/index.html#resources) for ten spreadsheets and four 3D model folders.
 
 The ten modules cover alloys, testing, counterfeits, storage, silver, monetary history, purchasing power, investments, mining and the original articles. The handbook links each topic to related readings. Measurement worksheets can be printed or exported as CSV.
 
 ## Content and maintenance
 
-The course comprises 145 pages per language plus each language’s index. The interactive content is in `assets/locales/` and the interface code in `assets/js/`. Keep the translated reader pages and their interactive equivalents in sync. Italian URL slugs are shared across languages to preserve deep links.
+The course comprises 145 pages per language plus each language’s index. The interactive content is in `assets/locales/` and the interface code in `assets/js/`. Keep the translated reader pages and their interactive equivalents in sync. English URL slugs and section anchors are shared across all languages. Reader pages, in-course navigation, sharing links and the sitemap use the same public routes.
 
 Original documents and 3D files remain in the [Mondiversi file archive](https://www.mondiversi.me/files/). Link to the original files and folders directly. Course images stay in this repository. Historical prices are examples from the archive. Tax discussions refer specifically to Italy and should be checked against current local rules.
 

@@ -18,12 +18,16 @@ window.goldLanguage=(()=>{
   u.hash=location.hash;u.search=location.search;
   location.replace(u.href);
  }
+ const publicRoutes=Object.freeze({"corso":"course","manuale":"handbook","laboratorio":"lab","allegati":"resources","archivio":"index","appunti":"notes","modulo":"module","lezione":"lesson","video":"videos","quiz":"quiz"}),publicLabs=Object.freeze({"storia":"history","fino":"purity","unita":"units","densita":"density","premio":"premium","rapporto":"ratio","materiali":"materials"});
+ const privateRoutes=Object.fromEntries(Object.entries(publicRoutes).map(([a,b])=>[b,a])),privateLabs=Object.fromEntries(Object.entries(publicLabs).map(([a,b])=>[b,a]));
+ function encodeRoute(route){const parts=String(route).split('/'),kind=parts[0];parts[0]=publicRoutes[kind]||kind;if(kind==='laboratorio'&&parts.length>1)parts[1]=publicLabs[parts[1]]||parts[1];return parts.join('/')}
+ function decodeRoute(route){const parts=String(route).split('/'),kind=parts[0];parts[0]=privateRoutes[kind]||kind;if(kind==='lab'&&parts.length>1)parts[1]=privateLabs[parts[1]]||parts[1];return parts.join('/')}
  function resolve(lang,route,root){
   const [kind,slug,...section]=String(route).split('/');
   const article=kind==='lezione' && Object.values(window.ORO.pages).some(x=>x.slug===slug);
   const target=new URL(lang+'/'+(article?slug:'index')+'.html',root);
   if(article) target.hash=section.join('/');
-  else if(route!=='corso')target.hash=route;
+  else if(route!=='corso')target.hash=encodeRoute(route);
   return target.href;
  }
  function init(select,where,root,ls){
@@ -49,5 +53,5 @@ window.goldLanguage=(()=>{
    e.preventDefault();location.assign(resolve('it',where(),root))
   }});
  }
- return {start,init,resolve};
+ return {start,init,resolve,encodeRoute,decodeRoute};
 })();
