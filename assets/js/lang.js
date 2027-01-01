@@ -1,6 +1,6 @@
 'use strict';
 window.goldLanguage=(()=>{
- const supported=["ar","zh","ko","he","fr","ja","el","hi","id","en","it","nl","fa","pl","pt","ru","es","sw","de","tr"], pref='gold-locale-v4';
+ const supported=["ar","de","el","en","es","fa","fr","he","hi","id","it","ja","ko","nl","pl","pt","ru","sw","tr","zh"], pref='gold-locale-v4';
  const primary=tag=>String(tag||'').toLowerCase().split(/[-_]/)[0];
  const browser=()=>{
   const langs=navigator.languages?.length ? navigator.languages : [navigator.language];
