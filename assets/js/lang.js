@@ -237,3 +237,78 @@ window.goldLanguage=(()=>{
   if(document.readyState==='complete')start();
   else document.addEventListener('DOMContentLoaded',start,{once:true});
 })();
+
+/* Sort and read the course tables. The original HTML also works without JS. */
+(() => {
+  function prepare(root){
+    root.querySelectorAll('.md-data:not([data-enhanced])').forEach(table=>{
+      table.dataset.enhanced='';
+      const box=table.closest('.md-sheet'),header=box.querySelector('.md-kicker'),view=box.querySelector('.md-window');
+      const group=document.createElement('span');
+      group.className='md-switch';
+      const total=document.createElement('span');
+      total.className='md-count';total.textContent=table.tBodies[0].rows.length;
+      const title=document.createElement('span');
+      title.append(...header.childNodes);
+      header.append(title,total,group);
+      const cards=document.createElement('div');cards.className='md-cards';
+      cards.hidden=true;view.append(cards);
+      const columns=Array.from(table.tHead.rows[0].cells);
+      for(const th of columns){
+        const button=document.createElement('button');button.type='button';
+        button.setAttribute('aria-label',table.dataset.order+' '+th.textContent.trim());
+        button.append(...th.childNodes);th.append(button);
+      }
+      function display(useCards){
+        if(useCards){
+          const content=document.createDocumentFragment();
+          for(const row of table.tBodies[0].rows){
+            const entry=document.createElement('dl');
+            Array.from(row.cells).forEach((cell,j)=>{
+              const dt=document.createElement('dt'),dd=document.createElement('dd');
+              dt.append(columns[j].querySelector('span').cloneNode(true));
+              dd.append(...Array.from(cell.childNodes,el=>el.cloneNode(true)));
+              entry.append(dt,dd);
+            });
+            content.append(entry);
+          }
+          cards.replaceChildren(content);
+        }else cards.replaceChildren();
+        table.hidden=useCards;cards.hidden=!useCards;
+        for(const [j,item] of Array.from(group.children).entries())item.setAttribute('aria-pressed',String(!!j===useCards));
+        view.scrollTo(0,0);
+      }
+      for(const [j,label] of [table.dataset.grid,table.dataset.cards].entries()){
+        const btn=document.createElement('button');btn.type='button';btn.textContent=label;
+        btn.addEventListener('click',()=>display(!!j));group.append(btn);
+      }
+      display(false);
+    });
+  }
+  document.addEventListener('click',e=>{
+    const button=e.target.closest('.md-data thead button');
+    if(!button)return;
+    const th=button.closest('th'),table=th.closest('table'),body=table.tBodies[0],ix=th.cellIndex;
+    const sign=th.getAttribute('aria-sort')==='ascending'?-1:1;
+    const collator=new Intl.Collator(document.documentElement.lang,{numeric:true,sensitivity:'base'});
+    const sorted=Array.from(body.rows).map(row=>{
+      const cell=row.cells[ix];
+      return {row,value:cell.dataset.value??cell.textContent.trim()};
+    }).sort((a,b)=>{
+      if(!a.value||!b.value)return Number(!a.value)-Number(!b.value);
+      return sign*(isFinite(a.value)&&isFinite(b.value)?Number(a.value)-Number(b.value):collator.compare(a.value,b.value))
+    });
+    table.querySelectorAll('th[aria-sort]').forEach(n=>n.removeAttribute('aria-sort'));
+    th.setAttribute('aria-sort',sign===1?'ascending':'descending');
+    body.append(...sorted.map(item=>item.row))
+  });
+  const bind=()=>{
+    prepare(document);
+    const main=document.querySelector('main');
+    if(main)new MutationObserver(events=>{
+      for(const event of events)for(const el of event.addedNodes)if(el.nodeType===1&&el.querySelector('table.md-data:not([data-enhanced])'))prepare(el);
+    }).observe(main,{childList:true,subtree:true});
+  };
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',bind);
+  else bind();
+})();

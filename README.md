@@ -16,6 +16,16 @@ How much fine gold does a coin contain? What can a caliper or a density measurem
 
 The ten modules cover alloys, testing, counterfeits, storage, silver, monetary history, purchasing power, investments, mining and the original articles. The handbook links each topic to related readings. Measurement worksheets can be printed or exported as CSV.
 
+## Data from the original spreadsheets
+
+The archive has six tables transcribed from the author's illustrations and a tabular version of the annual return chart. The tables are included in each language's HTML and lesson data. Select a heading to sort, switch to cards on a narrow screen, or expand the original illustration below each table. Historical values use the dates and assumptions of the original examples. Ratios are calculated before rounding.
+
+- [Metals, alloys and chemical symbols](en/density-magnetism-and-sound-in-precious-metals.html#data-metals)
+- [Purchasing power of six Italian coins](en/italian-gold-and-silver-lire.html#data-coins)
+- [Italian lira, euro and gold, 1861–2021](en/gold-italian-lira-and-euro-over-time.html#data-itl-eur)
+- [Trading costs and break-even returns](en/italian-tax-reporting-and-physical-gold.html#data-fees)
+- [Annual returns by product](en/gold-bonds-and-sp500-returns.html#data-returns)
+
 ## Content and maintenance
 
 The course comprises 145 pages per language plus each language’s index. The interactive content is in `assets/locales/` and the interface code in `assets/js/`. Keep the translated reader pages and their interactive equivalents in sync. English URL slugs and section anchors are shared across all languages. Reader pages, in-course navigation, sharing links and the sitemap use the same public routes.

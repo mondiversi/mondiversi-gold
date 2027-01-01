@@ -67,6 +67,9 @@ for name in sorted(FILES):
 for node in ElementTree.parse(ROOT / 'sitemap.xml').iter():
     if node.tag.endswith('}loc'):
         check_url(node.text, 'sitemap.xml', BASE)
+archived_rows = {'metals':14, 'alloys':14, 'elements':14, 'coins':6,
+                 'itl-eur':33, 'fees':9, 'returns':19}
+occurrences = collections.Counter()
 for code in LANGUAGES:
     if code + '/index.html' not in FILES:
         issues['Missing language ' + code] += 1
@@ -80,8 +83,21 @@ for code in LANGUAGES:
         name = code + '/' + article['slug'] + '.html'
         if name not in FILES:
             issues['Missing article ' + name] += 1
+        if 'class="md-sheet"' in article['body']:
+            if article['body'] not in (ROOT / name).read_text(encoding='utf-8'):
+                issues['Archive differs from reader ' + name] += 1
+            for key, block in re.findall(r'<div class="md-sheet" id="data-([a-z-]+)">(.*?)</details></div>', article['body'], re.S):
+                rows = re.findall(r'<tr[ >]', block.split('<tbody>')[-1])
+                if len(rows) != archived_rows.get(key) or 'class="md-source"' not in block or '<img ' not in block:
+                    issues['Incomplete archived table ' + name + ' ' + key] += 1
+                occurrences[key] += 1
         for src in re.findall(r'\b(?:href|src)="([^"]+)"', article['body']):
             check_url(src, name, BASE)
+    for key in archived_rows:
+        copies = 2 if key in ('metals','coins','fees','returns') else 1
+        if occurrences[key] != copies:
+            issues['Missing table ' + code + ' ' + key] += 1
+    occurrences.clear()
 if len(downloads) != 14:
     issues['Unexpected resource URLs in course'] += 1
 if issues:
