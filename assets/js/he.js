@@ -102,7 +102,7 @@ let tabEl;
 function ensureTab(){tabEl=main.querySelector('.tabs .on');if(tabEl)tabEl.parentElement.scrollLeft=0}
 const url=(r,share=false)=>{
  const [k,v,a]=r.split('/');
- const base=(share&&location.protocol==='file:')?new URL('https://mondiversi.github.io/mondiversi-gold/'):root;
+ const base=(share&&location.protocol==='file:')?new URL('https://gold.mondiversi.me/'):root;
  if(k==='lezione'&&bySlug[v]&&(share||location.protocol!=='file:'))return new URL(`he/${v}.html${a?'#'+a:''}`,base).href;
  return new URL('he/index.html'+(r==='corso'?'':'#'+goldLanguage.encodeRoute(r)),base).href
 };

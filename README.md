@@ -1,18 +1,18 @@
 # Gold & Silver
 
-**[Start the interactive course](https://mondiversi.github.io/mondiversi-gold/)** · [English edition](https://mondiversi.github.io/mondiversi-gold/en/index.html) · [Mondiversi](https://www.mondiversi.me/)
+**[Start the interactive course](https://gold.mondiversi.me/)** · [English edition](https://gold.mondiversi.me/en/index.html) · [Mondiversi](https://www.mondiversi.me/)
 
 How much fine gold does a coin contain? What can a caliper or a density measurement tell you about a bar? Explore practical checks, record measurements and follow the history of precious metals through the Mondiversi archive.
 
-[![Gold coins from the Mondiversi collection](assets/images/curious-golden-coins-ba629c9.webp)](https://mondiversi.github.io/mondiversi-gold/)
+[![Gold coins from the Mondiversi collection](assets/images/curious-golden-coins-ba629c9.webp)](https://gold.mondiversi.me/)
 
 ## Start with an object
 
-- [Test a coin](https://mondiversi.github.io/mondiversi-gold/en/how-to-test-a-coin.html) and compare its weight and dimensions with the reference specifications.
-- [Test a bullion bar](https://mondiversi.github.io/mondiversi-gold/en/how-to-test-a-bullion-bar.html) and record what the packaging allows you to measure.
-- [Explore the tools](https://mondiversi.github.io/mondiversi-gold/en/gold-and-silver-testing-tools.html) and find printable accessories for calipers and magnets.
-- [Open the lab](https://mondiversi.github.io/mondiversi-gold/en/index.html#lab) to experiment with prices, density and fine metal content.
-- [Browse the resources](https://mondiversi.github.io/mondiversi-gold/en/index.html#resources) for ten spreadsheets and four 3D model folders.
+- [Test a coin](https://gold.mondiversi.me/en/how-to-test-a-coin.html) and compare its weight and dimensions with the reference specifications.
+- [Test a bullion bar](https://gold.mondiversi.me/en/how-to-test-a-bullion-bar.html) and record what the packaging allows you to measure.
+- [Explore the tools](https://gold.mondiversi.me/en/gold-and-silver-testing-tools.html) and find printable accessories for calipers and magnets.
+- [Open the lab](https://gold.mondiversi.me/en/index.html#lab) to experiment with prices, density and fine metal content.
+- [Browse the resources](https://gold.mondiversi.me/en/index.html#resources) for ten spreadsheets and four 3D model folders.
 
 The ten modules cover alloys, testing, counterfeits, storage, silver, monetary history, purchasing power, investments, mining and the original articles. The handbook links each topic to related readings. Measurement worksheets can be printed or exported as CSV.
 
@@ -36,7 +36,7 @@ Original documents and 3D files remain in the [Mondiversi file archive](https://
 
 The course detects the browser language, falls back to English and remembers manual selections. Choose automatic, light or dark display mode. Preferences are stored per browser and website.
 
-[English](https://mondiversi.github.io/mondiversi-gold/en/index.html) · [Italiano](https://mondiversi.github.io/mondiversi-gold/it/index.html) · [العربية](https://mondiversi.github.io/mondiversi-gold/ar/index.html) · [Deutsch](https://mondiversi.github.io/mondiversi-gold/de/index.html) · [Ελληνικά](https://mondiversi.github.io/mondiversi-gold/el/index.html) · [Español](https://mondiversi.github.io/mondiversi-gold/es/index.html) · [فارسی](https://mondiversi.github.io/mondiversi-gold/fa/index.html) · [Français](https://mondiversi.github.io/mondiversi-gold/fr/index.html) · [עברית](https://mondiversi.github.io/mondiversi-gold/he/index.html) · [हिन्दी](https://mondiversi.github.io/mondiversi-gold/hi/index.html) · [Bahasa Indonesia](https://mondiversi.github.io/mondiversi-gold/id/index.html) · [日本語](https://mondiversi.github.io/mondiversi-gold/ja/index.html) · [한국어](https://mondiversi.github.io/mondiversi-gold/ko/index.html) · [Nederlands](https://mondiversi.github.io/mondiversi-gold/nl/index.html) · [Polski](https://mondiversi.github.io/mondiversi-gold/pl/index.html) · [Português](https://mondiversi.github.io/mondiversi-gold/pt/index.html) · [Русский](https://mondiversi.github.io/mondiversi-gold/ru/index.html) · [Kiswahili](https://mondiversi.github.io/mondiversi-gold/sw/index.html) · [Türkçe](https://mondiversi.github.io/mondiversi-gold/tr/index.html) · [简体中文](https://mondiversi.github.io/mondiversi-gold/zh/index.html)
+[English](https://gold.mondiversi.me/en/index.html) · [Italiano](https://gold.mondiversi.me/it/index.html) · [العربية](https://gold.mondiversi.me/ar/index.html) · [Deutsch](https://gold.mondiversi.me/de/index.html) · [Ελληνικά](https://gold.mondiversi.me/el/index.html) · [Español](https://gold.mondiversi.me/es/index.html) · [فارسی](https://gold.mondiversi.me/fa/index.html) · [Français](https://gold.mondiversi.me/fr/index.html) · [עברית](https://gold.mondiversi.me/he/index.html) · [हिन्दी](https://gold.mondiversi.me/hi/index.html) · [Bahasa Indonesia](https://gold.mondiversi.me/id/index.html) · [日本語](https://gold.mondiversi.me/ja/index.html) · [한국어](https://gold.mondiversi.me/ko/index.html) · [Nederlands](https://gold.mondiversi.me/nl/index.html) · [Polski](https://gold.mondiversi.me/pl/index.html) · [Português](https://gold.mondiversi.me/pt/index.html) · [Русский](https://gold.mondiversi.me/ru/index.html) · [Kiswahili](https://gold.mondiversi.me/sw/index.html) · [Türkçe](https://gold.mondiversi.me/tr/index.html) · [简体中文](https://gold.mondiversi.me/zh/index.html)
 
 ## Run locally
 

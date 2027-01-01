@@ -1,4 +1,4 @@
-"""Verify the course tree as served from a GitHub Pages project subdirectory."""
+"""Verify the course tree as served from a custom GitHub Pages domain."""
 from pathlib import Path
 from urllib.parse import urljoin, urlsplit, unquote
 from xml.etree import ElementTree
@@ -12,7 +12,7 @@ import collections
 ROOT = Path(__file__).resolve().parents[1]
 LANGUAGES = 'ar de el en es fa fr he hi id it ja ko nl pl pt ru sw tr zh'.split()
 COURSE = 'gold'
-BASE = 'https://mondiversi.github.io/mondiversi-' + COURSE + '/'
+BASE = 'https://' + COURSE + '.mondiversi.me/'
 FILES = {path.relative_to(ROOT).as_posix() for folder, dirs, files in os.walk(ROOT)
          if '.git' not in Path(folder).parts for path in (Path(folder) / f for f in files)}
 DOWNLOAD = 'https://www.mondiversi.me/files/'
