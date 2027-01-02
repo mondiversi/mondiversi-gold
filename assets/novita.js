@@ -1,7 +1,7 @@
 /* Mondiversi · the current editorial batch has no expiry or read state. */
 (() => {
   'use strict';
-  const config={"id":"gold","projects":{"gold":{"root":"https://gold.mondiversi.me/","edition":"2027-01-02","items":["bank-deposits-and-guarantees.html"]}},"labels":{"it":["Novità","Pubblicato il","Ultima revisione","Ultimo aggiornamento"],"en":["What’s new","Published on","Last revised","Last updated"],"ar":["الجديد","تاريخ النشر","آخر مراجعة","آخر تحديث"],"de":["Neuigkeiten","Veröffentlicht am","Zuletzt überarbeitet","Zuletzt aktualisiert"],"el":["Τι νέο υπάρχει","Δημοσίευση","Τελευταία αναθεώρηση","Τελευταία ενημέρωση"],"es":["Novedades","Publicado el","Última revisión","Última actualización"],"fa":["تازه‌ها","تاریخ انتشار","آخرین بازبینی","آخرین به‌روزرسانی"],"fr":["Nouveautés","Publié le","Dernière révision","Dernière mise à jour"],"he":["מה חדש","תאריך פרסום","עדכון אחרון","עדכון אחרון"],"hi":["नया क्या है","प्रकाशन की तारीख","अंतिम समीक्षा","अंतिम अपडेट"],"id":["Terbaru","Diterbitkan pada","Revisi terakhir","Terakhir diperbarui"],"ja":["新着情報","初回公開日","最終改訂日","最終更新日"],"ko":["새 소식","최초 게시일","최종 검토일","최종 업데이트"],"nl":["Nieuw","Gepubliceerd op","Laatst herzien","Laatst bijgewerkt"],"pl":["Nowości","Data publikacji","Ostatnia aktualizacja","Ostatnia aktualizacja"],"pt":["Novidades","Publicado em","Última revisão","Última atualização"],"ru":["Что нового","Опубликовано","Последний пересмотр","Последнее обновление"],"sw":["Mapya","Imechapishwa","Mapitio ya mwisho","Sasisho la mwisho"],"tr":["Yenilikler","Yayımlanma tarihi","Son inceleme","Son güncelleme"],"zh":["最新动态","首次发布","最近修订","最后更新"]}};
+  const config={"id":"gold","projects":{"gold":{"root":"https://gold.mondiversi.me/","edition":"2027-01-02","items":["bank-deposits-and-guarantees.html"]}},"labels":{"it":["Novità","Pubblicato","Ultimo aggiornamento"],"en":["What’s new","Published","Last updated"],"ar":["الجديد","تاريخ النشر","آخر تحديث"],"de":["Neuigkeiten","Veröffentlicht","Zuletzt aktualisiert"],"el":["Τι νέο υπάρχει","Δημοσίευση","Τελευταία ενημέρωση"],"es":["Novedades","Publicado","Última actualización"],"fa":["تازه‌ها","تاریخ انتشار","آخرین به‌روزرسانی"],"fr":["Nouveautés","Publié","Dernière mise à jour"],"he":["מה חדש","תאריך פרסום","עדכון אחרון"],"hi":["नया क्या है","प्रकाशन की तारीख","अंतिम अपडेट"],"id":["Terbaru","Diterbitkan","Terakhir diperbarui"],"ja":["新着情報","公開日","最終更新日"],"ko":["새 소식","게시일","최종 업데이트"],"nl":["Nieuw","Gepubliceerd","Laatst bijgewerkt"],"pl":["Nowości","Data publikacji","Ostatnia aktualizacja"],"pt":["Novidades","Publicado","Última atualização"],"ru":["Что нового","Опубликовано","Последнее обновление"],"sw":["Mapya","Imechapishwa","Sasisho la mwisho"],"tr":["Yenilikler","Yayımlanma tarihi","Son güncelleme"],"zh":["最新动态","发布","最后更新"]}};
   const root=document.documentElement;
   const mode=config.id, site=mode==='web', spec=config.projects[mode];
   const find=(sel,from=document)=>from.querySelector(sel);
@@ -25,7 +25,7 @@
       const options={year:'numeric',month:compact?'short':'long',day:'numeric',calendar:'gregory',timeZone:'UTC'};
       datesByLocale.set(key,new Intl.DateTimeFormat(l,options).format(new Date(iso+'T12:00:00Z')));
     }
-    const text=datesByLocale.get(key),label=config.labels[l][3];
+    const text=datesByLocale.get(key),label=config.labels[l][2];
     node.dateTime=iso;node.lang=l;node.dataset.format=key;
     node.dir=['ar','fa','he'].includes(l)?'rtl':'ltr';
     node.title=label+' · '+text;
@@ -75,21 +75,22 @@
     mark.title=word;mark.setAttribute('role','img');mark.setAttribute('aria-label',word);
     node.append(mark);
   }
-  function dates(heading,publication,revision,l){
+  function dates(heading,publication,revision,l,bylineTime=null){
     if(!heading||!publication)return;
     const token=[publication,revision,l].join('/');
-    const existing=heading.nextElementSibling;
+    const existing=bylineTime?null:heading.nextElementSibling;
     if(existing?.classList.contains('md-dates')){
       if(existing.dataset.key===token)return;
       existing.remove();
     }
-    const meta=el('div','md-dates');meta.dataset.key=token;
+    const meta=el(bylineTime?'span':'div','md-dates');meta.dataset.key=token;
     for(const [i,d]of [[1,publication],[2,revision]]){
       if(!d||i===2&&d<=publication)continue;
       const item=el('span','md-date'),time=document.createElement('time');
       time.dateTime=d;time.textContent=d;item.append(config.labels[l][i]+' ',time);meta.append(item);
     }
-    heading.after(meta);
+    if(bylineTime)bylineTime.replaceWith(meta);
+    else heading.after(meta);
   }
   const dated=new WeakSet();
   function localDates(l){
@@ -161,7 +162,7 @@
       const slug=active?.dataset.go.split('/')[1]||page.replace(/\.html$/,'');
       const info=Object.values(window.ORO?.pages||{}).find(p=>p.slug===slug);
       if(info&&heading?.closest('article')&&heading.textContent.trim()===info.title.trim()){
-        const revision=spec.revisions?.[slug+'.html']||info.revised;
+        const revision=spec.revisions?.[slug+'.html']||info.revised||info.mod;
         dates(heading,info.date||spec.published,revision,l);
         const legacy=find('.sourcedate',heading.closest('article'));
         if(legacy&&info.date&&revision){
@@ -169,6 +170,9 @@
           if(!info.context)legacy.hidden=true;
         }
       }
+    }else if(spec.view==='journal'){
+      const time=find('.byline > time[datetime]');
+      if(time)dates(heading,time.dateTime,spec.revisions?.[page],l,time);
     }else if(spec.published&&(spec.view==='chapters'||page==='index.html')){
       const ch=find('#nav [data-ch][aria-current=page]')?.dataset.ch;
       const path=ch==null?page:'lesson-'+String(Number(ch)+1).padStart(2,'0')+'-';
