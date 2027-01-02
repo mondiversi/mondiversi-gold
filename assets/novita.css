@@ -63,6 +63,10 @@ body>header .md-project a:is(.mv-title,.coursename){
 .md-dates{display:flex;gap:.12rem 1rem;flex-wrap:wrap;font-size:.86rem;line-height:1.55;margin:.6rem 0 1rem;color:inherit;opacity:.87;font-weight:450;letter-spacing:normal;text-transform:none}
 .md-date time{font:inherit;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap;unicode-bidi:isolate}
 .byline .md-dates{margin:0;justify-content:center;max-width:100%;font-size:inherit;opacity:1}
+@media(max-width:920px){
+ .mast .byline>span:has(+.md-dates){display:none}
+ .mast .byline .md-dates{order:1;flex-basis:100%}
+}
 body .mv-header .mv-bar a.md-news,body header a.md-news,body #featured-home .md-news{
   box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;gap:6px;min-height:34px;
   padding:0 12px;border:1px solid #e8ab32;border-radius:22px;color:#4b3005;background:linear-gradient(112deg,#fff1ad 3%,#ffcd58 78%,#ffdf78);
