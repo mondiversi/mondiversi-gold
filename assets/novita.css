@@ -1,4 +1,65 @@
 /* Mondiversi · current edition */
+time.md-edition{
+ display:flex;align-items:center;gap:5px;margin:0;padding:0;min-width:0;
+ font:500 12px/1.26 "Segoe UI",system-ui,sans-serif;letter-spacing:normal;
+ white-space:nowrap;text-transform:none;font-variant-numeric:tabular-nums
+}
+time.md-edition svg{width:13px;height:13px;flex:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;fill:none}
+time.md-edition bdi{font:inherit;letter-spacing:normal}
+time.md-edition>span{display:none}
+#featured-home .featured-card-top:has(.md-edition){
+ width:100%;display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-rows:auto auto;
+ column-gap:9px;row-gap:1px;align-items:center
+}
+#featured-home .featured-card-top:has(.md-edition) .featured-icon{grid-column:1;grid-row:1/3}
+#featured-home .featured-card-top:has(.md-edition) .featured-kind{grid-column:2;grid-row:1;align-self:end;line-height:1.2}
+#featured-home .featured-card-top .md-news{grid-column:3;grid-row:1/3}
+#featured-home time.md-edition{grid-column:2;grid-row:2;align-self:start;color:#deebeef2}
+#featured-home time.md-edition svg{color:var(--feature-accent)}
+#featured-scroll .paired .featured-card:has(.md-edition){row-gap:2px;padding-block:9px}
+#featured-scroll .paired .featured-card time.md-edition{grid-row:3;grid-column:2;margin-block-start:2px}
+#featured-scroll .paired .featured-card:has(.md-edition) :is(.featured-icon,.mini-next){grid-row:1/4}
+body>header .md-project{
+ min-width:0;display:grid;align-content:center;gap:2px;border-inline-start:1px solid var(--mv-stroke,var(--line));
+ padding-inline-start:20px;color:var(--mv-dim,var(--muted));line-height:1.25
+}
+body>header .md-project a:is(.mv-title,.coursename){
+ padding-inline-start:0;border:0;margin:0;font:600 15px/1.28 "Segoe UI",system-ui,sans-serif;
+ text-overflow:ellipsis;overflow:hidden;white-space:nowrap;color:inherit
+}
+@media(min-width:1200px){
+ body>header .md-project time.md-edition>span{display:inline;overflow:hidden;text-overflow:ellipsis}
+ body>header .md-project time.md-edition>span::after{content:" ·"}
+}
+@media(min-width:761px) and (max-width:1020px){
+ body>header:has(.md-project) .toptools #search,
+ body>header.mv-header:has(.md-project) .mv-bar :is(#searchOpen,#search,.mv-find){
+  width:40px;padding-inline:0;margin-inline:0;justify-content:center;flex:none
+ }
+ body>header:has(.md-project) .toptools #search :is(span,kbd),
+ body>header.mv-header:has(.md-project) .mv-bar :is(#searchOpen,#search,.mv-find) :is(span,kbd){display:none}
+ body>header .md-project{padding-inline-start:12px}
+}
+@media(max-width:760px){
+ body>header .md-project{display:none}
+ body>header:is(.mv-header,header) :is(a.mv-home,a.brand):has(time.md-edition){
+  display:grid;grid-template-columns:auto auto;grid-template-rows:auto auto;align-content:center;
+  column-gap:7px;row-gap:2px;align-items:center;min-width:0
+ }
+ body>header :is(.mv-home,.brand):has(.md-edition)>img{grid-column:1;grid-row:1/3;align-self:center}
+ body>header :is(.mv-home,.brand) :is(strong,.md-wordmark){grid-column:2;grid-row:1}
+ body>header time.md-edition{grid-column:2;grid-row:2;justify-self:start;color:var(--mv-dim,var(--muted));font-size:11.5px;line-height:1.2;gap:4px}
+ body>header time.md-edition svg{width:12px;height:12px}
+}
+@media(max-width:370px){
+ body>header:is(.mv-header,header) :is(a.mv-home,a.brand):has(time.md-edition){column-gap:4px}
+ body>header .mv-bar a.mv-home:has(.md-edition) strong,body>header a.brand .md-wordmark{display:block;font-size:17px}
+ body>header time.md-edition{font-size:10.8px;gap:2px}
+}
+@media(max-width:348px){
+ body>header .mv-bar a.mv-home:has(time.md-edition)>img{display:none}
+ body>header time.md-edition svg{display:none}
+}
 .md-dates{display:flex;gap:.12rem 1rem;flex-wrap:wrap;font-size:.86rem;line-height:1.55;margin:.6rem 0 1rem;color:inherit;opacity:.87;font-weight:450;letter-spacing:normal;text-transform:none}
 .md-date time{font:inherit;font-variant-numeric:tabular-nums;white-space:nowrap;unicode-bidi:isolate}
 body .mv-header .mv-bar a.md-news,body header a.md-news,body #featured-home .md-news{

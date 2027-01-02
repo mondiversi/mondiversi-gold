@@ -1,12 +1,60 @@
 /* Mondiversi · the current editorial batch has no expiry or read state. */
 (() => {
   'use strict';
-  const config={"id":"gold","projects":{"gold":{"root":"https://gold.mondiversi.me/","edition":"2027-01-02","items":["bank-deposits-and-guarantees.html"]}},"labels":{"it":["Novità","Pubblicato il","Ultima revisione"],"en":["What’s new","Published on","Last revised"],"ar":["الجديد","تاريخ النشر","آخر مراجعة"],"de":["Neuigkeiten","Veröffentlicht am","Zuletzt überarbeitet"],"el":["Τι νέο υπάρχει","Δημοσίευση","Τελευταία αναθεώρηση"],"es":["Novedades","Publicado el","Última revisión"],"fa":["تازه‌ها","تاریخ انتشار","آخرین بازبینی"],"fr":["Nouveautés","Publié le","Dernière révision"],"he":["מה חדש","תאריך פרסום","עדכון אחרון"],"hi":["नया क्या है","प्रकाशन की तारीख","अंतिम समीक्षा"],"id":["Terbaru","Diterbitkan pada","Revisi terakhir"],"ja":["新着情報","初回公開日","最終改訂日"],"ko":["새 소식","최초 게시일","최종 검토일"],"nl":["Nieuw","Gepubliceerd op","Laatst herzien"],"pl":["Nowości","Data publikacji","Ostatnia aktualizacja"],"pt":["Novidades","Publicado em","Última revisão"],"ru":["Что нового","Опубликовано","Последний пересмотр"],"sw":["Mapya","Imechapishwa","Mapitio ya mwisho"],"tr":["Yenilikler","Yayımlanma tarihi","Son inceleme"],"zh":["最新动态","首次发布","最近修订"]}};
+  const config={"id":"gold","projects":{"gold":{"root":"https://gold.mondiversi.me/","edition":"2027-01-02","items":["bank-deposits-and-guarantees.html"]}},"labels":{"it":["Novità","Pubblicato il","Ultima revisione","Ultimo aggiornamento"],"en":["What’s new","Published on","Last revised","Last updated"],"ar":["الجديد","تاريخ النشر","آخر مراجعة","آخر تحديث"],"de":["Neuigkeiten","Veröffentlicht am","Zuletzt überarbeitet","Zuletzt aktualisiert"],"el":["Τι νέο υπάρχει","Δημοσίευση","Τελευταία αναθεώρηση","Τελευταία ενημέρωση"],"es":["Novedades","Publicado el","Última revisión","Última actualización"],"fa":["تازه‌ها","تاریخ انتشار","آخرین بازبینی","آخرین به‌روزرسانی"],"fr":["Nouveautés","Publié le","Dernière révision","Dernière mise à jour"],"he":["מה חדש","תאריך פרסום","עדכון אחרון","עדכון אחרון"],"hi":["नया क्या है","प्रकाशन की तारीख","अंतिम समीक्षा","अंतिम अपडेट"],"id":["Terbaru","Diterbitkan pada","Revisi terakhir","Terakhir diperbarui"],"ja":["新着情報","初回公開日","最終改訂日","最終更新日"],"ko":["새 소식","최초 게시일","최종 검토일","최종 업데이트"],"nl":["Nieuw","Gepubliceerd op","Laatst herzien","Laatst bijgewerkt"],"pl":["Nowości","Data publikacji","Ostatnia aktualizacja","Ostatnia aktualizacja"],"pt":["Novidades","Publicado em","Última revisão","Última atualização"],"ru":["Что нового","Опубликовано","Последний пересмотр","Последнее обновление"],"sw":["Mapya","Imechapishwa","Mapitio ya mwisho","Sasisho la mwisho"],"tr":["Yenilikler","Yayımlanma tarihi","Son inceleme","Son güncelleme"],"zh":["最新动态","首次发布","最近修订","最后更新"]}};
   const root=document.documentElement;
   const mode=config.id, site=mode==='web', spec=config.projects[mode];
   const find=(sel,from=document)=>from.querySelector(sel);
   const el=(tag,cls)=>Object.assign(document.createElement(tag),{className:cls});
   const language=()=>config.labels[root.lang.split('-')[0]]?root.lang.split('-')[0]:'en';
+  // The project edition is independent of article dates, visits and stylesheet changes.
+  const narrow=matchMedia('(max-width: 760px)');
+  const datesByLocale=new Map();
+  function edition(host,project,l,compact=false){
+    const iso=project.edition||project.published;
+    if(!host||!iso)return;
+    let node=find(':scope > time.md-edition',host);
+    if(!node){
+      node=el('time','md-edition');
+      node.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7.5 2.8v4.4m9-4.4v4.4M3 10h18M8 15h2m4 0h2"/></svg><span></span><bdi></bdi>';
+      host.append(node);
+    }
+    const key=l+'/'+iso+'/'+compact;
+    if(node.dataset.format===key)return;
+    if(!datesByLocale.has(key)){
+      const options={year:'numeric',month:compact?'short':'long',day:'numeric',calendar:'gregory',timeZone:'UTC'};
+      datesByLocale.set(key,new Intl.DateTimeFormat(l,options).format(new Date(iso+'T12:00:00Z')));
+    }
+    const text=datesByLocale.get(key),label=config.labels[l][3];
+    node.dateTime=iso;node.lang=l;node.dataset.format=key;
+    node.dir=['ar','fa','he'].includes(l)?'rtl':'ltr';
+    node.title=label+' · '+text;
+    node.setAttribute('aria-label',node.title);
+    node.children[1].textContent=label;
+    node.lastChild.textContent=text;
+  }
+  function projectHeader(l){
+    const inner=find('body>header .mv-bar')||find('body>header:has(.toptools)');
+    if(!inner)return;
+    const brand=find('.mv-home,.brand',inner),title=find('.mv-title,.coursename',inner);
+    if(!brand||!title)return;
+    let stack=find('.md-project',inner);
+    if(!stack){
+      stack=el('div','md-project');
+      title.before(stack);stack.append(title);
+    }
+    if(!find('strong',brand)&&!find('.md-wordmark',brand)){
+      const name=[...brand.childNodes].find(n=>n.nodeType===3&&n.textContent.trim());
+      if(name){
+        const span=el('span','md-wordmark');span.textContent=name.textContent.trim();name.replaceWith(span);
+      }
+    }
+    const small=narrow.matches;
+    const host=small?brand:stack;
+    const old=find('time.md-edition',small?stack:brand);
+    if(old)host.append(old);
+    edition(host,spec,l,small);
+  }
   const badge=(host,href,word,label)=>{
     let a=find('a.md-news',host);
     if(!a){
@@ -55,9 +103,10 @@
     const l=language(),word=config.labels[l][0];
     if(site){
       for(const [id,p]of Object.entries(config.projects)){
-        if(!p.items.length)continue;
         const card=find('.featured-'+id),head=card&&find('.featured-card-top',card);
         if(!card)continue;
+        edition(head||card,p,l);
+        if(!p.items.length)continue;
         const dest=new URL((p.language||l)+'/'+p.items[0],p.root).href;
         const name=find('.featured-name',card)?.textContent||'';
         if(head)badge(head,dest,word,word+' · '+name);
@@ -72,6 +121,7 @@
       }
       return;
     }
+    projectHeader(l);
     const base=location.protocol==='file:'?new URL(mode==='gold'?'./':(location.pathname.match(/\/[a-z]{2}\/[^/]*$/)?'../':'./'),document.baseURI):new URL(spec.root,location);
     if(location.protocol!=='file:'&&base.origin!==location.origin){
       base.protocol=location.protocol;base.host=location.host;
@@ -144,6 +194,7 @@
       observer.observe(node,{childList:true,subtree:site||node.id==='content'||node.id==='main'||node.tagName==='HEADER'});
     window.addEventListener('pageshow',sync);
     window.addEventListener('hashchange',sync);
+    if(!site)narrow.addEventListener('change',sync);
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start();
 })();
