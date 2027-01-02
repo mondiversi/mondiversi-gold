@@ -76,7 +76,8 @@ body a.md-news:focus-visible{outline:3px solid #248ed8;outline-offset:3px}
 body .md-spark{display:inline-block;flex:none;margin-inline-start:auto;align-self:center;line-height:1;font-size:16px;width:1em;text-align:center;pointer-events:none;color:#b27600;text-shadow:0 0 5px #ffbd3533}
 body .md-spark::after{content:"✦"}
 body .md-changed .md-spark{margin-inline-start:.35em}
-body .md-latest{box-shadow:inset 0 0 0 1.5px #dd9f2ba8!important;background-image:linear-gradient(#ffbd3524,#ffbd3524)!important;border-radius:9px}
+/* In course indexes only the current page gets a selection background. */
+body .md-latest:is(.tripCard,.row,.subject){box-shadow:inset 0 0 0 1.5px #dd9f2ba8;background-image:linear-gradient(#ffbd3524,#ffbd3524);border-radius:9px}
 body .md-changed:is(.row,.subject,.tripCard,.card){outline:2px solid #d59a34;outline-offset:-1px;scroll-margin-block-start:100px}
 body .md-changed:is(.row,.subject,.tripCard,.card)>.md-spark{position:absolute;inset-block-start:7px;inset-inline-end:7px;width:26px;height:26px;padding:4px;border-radius:50%;background:#ffde79;color:#723c00}
 body .md-changed.row>.md-spark{inset-inline-start:5px;inset-inline-end:auto;top:50%;transform:translateY(-50%);margin:0}
