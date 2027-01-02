@@ -131,11 +131,20 @@ function drawer(on){
  $('side').classList.toggle('open',on);$('veil').hidden=!on;document.body.classList.toggle('locked',on);
  $('openNav').setAttribute('aria-expanded',on);$('side').inert=mobile.matches&&!on;
  document.querySelector('.maincol').inert=on;document.querySelector('.top').inert=on;
- if(on)$('closeNav').focus()
+ if(on)$('closeNav').focus({preventScroll:true})
 }
 $('openNav').onclick=()=>drawer(true);$('closeNav').onclick=$('veil').onclick=()=>{drawer(false);$('openNav').focus()};mobile.onchange=()=>drawer(false);drawer(false);
 const progress=(m)=>m.ids.filter(i=>done.has(i)).length;
 function refreshSide(){
+// Snapshot before rebuilding the localized module list. Opening a module
+ // must not collapse its neighbours or displace the row just selected.
+ const rail=$('side'), previous=nav.childElementCount>0, scroll=rail.scrollTop;
+ rail.style.overflowAnchor='none';
+ const expanded=new Set(Array.from(nav.querySelectorAll('[data-expand][aria-expanded="true"]'),b=>Number(b.dataset.expand)));
+ if(mod>=0)expanded.add(mod);
+ const currentRow=()=>Array.from(nav.querySelectorAll('a[data-go]')).find(el=>el.dataset.go===current);
+ const before=currentRow(),offset=before?.getClientRects().length ? before.getBoundingClientRect().top-rail.getBoundingClientRect().top : null;
+
  let n=ids.filter(i=>done.has(i)).length,pct=Math.round(n*100/ids.length);
  $('progressLabel').textContent=ls?`${n} / ${ids.length} Lessen`:'Vooruitgang wordt alleen opgeslagen voor deze sessie';
  $('bar').style.width=$('pct').textContent=pct+'%';
@@ -143,9 +152,20 @@ function refreshSide(){
  nav.innerHTML=link('corso',I('book')+'Overzicht','navhome '+(current==='corso'?'active':''))+
  link('manuale',I('list')+'Handboek','navhome '+(current.startsWith('manuale')||selected?.manual?'active':''))+
  link('allegati',I('download')+'Materiaal en downloads','navhome '+(current==='allegati'?'active':''))+
- `<div class="over">Modules</div>`+mods.map((m,i)=>`<div class="mod ${i===mod?'current':''}"><div class="modrow">${link('modulo/'+(i+1),`<span class="idx">${progress(m)===m.ids.length?I('check',16):num(i+1)}</span>${e(m.name)}`)}<button aria-label="Lessen · ${e(m.name)}" aria-expanded="${i===mod}" aria-controls="group${i}" data-expand="${i}">${I('down',15)}</button></div><div class="subnav" id="group${i}" ${i===mod?'':'hidden'}>${m.ids.map(id=>link(route(id),`<span>${done.has(id)?I('check',13):'·'}</span>${e(P[id].title)}`,selected?.id===id?'active':'')).join('')}${link('quiz/'+(i+1),I('quiz',15)+'Herhaling',current==='quiz/'+(i+1)?'active':'')}</div></div>`).join('')+`<div class="over">Materiaal</div>`+[['laboratorio','flask','Lab'],['video','video','Video’s'],['archivio','list','Sectie index'],['appunti','doc','Notities']].map(([r,k,t])=>link(r,I(k,17)+t,'navhome '+(current.split('/')[0]===r?'active':''))).join('');
+ `<div class="over">Modules</div>`+mods.map((m,i)=>`<div class="mod ${i===mod?'current':''}"><div class="modrow">${link('modulo/'+(i+1),`<span class="idx">${progress(m)===m.ids.length?I('check',16):num(i+1)}</span>${e(m.name)}`)}<button aria-label="Lessen · ${e(m.name)}" aria-expanded="${expanded.has(i)}" aria-controls="group${i}" data-expand="${i}">${I('down',15)}</button></div><div class="subnav" id="group${i}" ${expanded.has(i)?'':'hidden'}>${m.ids.map(id=>link(route(id),`<span>${done.has(id)?I('check',13):'·'}</span>${e(P[id].title)}`,selected?.id===id?'active':'')).join('')}${link('quiz/'+(i+1),I('quiz',15)+'Herhaling',current==='quiz/'+(i+1)?'active':'')}</div></div>`).join('')+`<div class="over">Materiaal</div>`+[['laboratorio','flask','Lab'],['video','video','Video’s'],['archivio','list','Sectie index'],['appunti','doc','Notities']].map(([r,k,t])=>link(r,I(k,17)+t,'navhome '+(current.split('/')[0]===r?'active':''))).join('');
  const a=nav.querySelector('.subnav .active')||nav.querySelector('.current .modrow,.navhome.active');
- if(a){a.setAttribute('aria-current','page');let box=$('side'),d=a.getBoundingClientRect().bottom-box.getBoundingClientRect().bottom;if(d>0)box.scrollTop+=d+90;else if(a.getBoundingClientRect().top<box.getBoundingClientRect().top)box.scrollTop-=box.getBoundingClientRect().top-a.getBoundingClientRect().top+120}
+if(a)a.setAttribute('aria-current','page');
+ if(previous){
+  rail.scrollTop=scroll;
+  const row=currentRow();
+  if(row && offset!==null && offset>=0 && offset<rail.clientHeight){
+   rail.scrollTop+=row.getBoundingClientRect().top-rail.getBoundingClientRect().top-offset;
+  }
+ }else if(a){
+  // On a direct link, reveal the lesson without scrolling the document.
+  const d=a.getBoundingClientRect().bottom-rail.getBoundingClientRect().bottom;
+  if(d>0)rail.scrollTop+=d+90;
+ }
 }
 const tabs=()=>`<nav class="tabs" aria-label="secties">${[['corso','tiles','Cursus'],['manuale','book','Handboek'],['laboratorio','flask','Lab'],['video','video','Video’s'],['allegati','download','Downloads'],['archivio','list','Index']].map(([v,k,t])=>link(v,I(k,17)+t,current.split('/')[0]===v?'on':'')).join('')}</nav>`;
 const share=()=>`<button class="btn compact" data-action="share" aria-label="Link kopiëren">${I('copy',16)}<span>Link kopiëren</span></button>`;
