@@ -1,7 +1,7 @@
 /* Mondiversi · the current editorial batch has no expiry or read state. */
 (() => {
   'use strict';
-  const config={"id":"gold","projects":{"gold":{"root":"https://gold.mondiversi.me/","edition":"2027-01-02","items":["bank-deposits-and-guarantees.html"]}},"labels":{"it":["Novità","Pubblicato","Ultimo aggiornamento"],"en":["What’s new","Published","Last updated"],"ar":["الجديد","تاريخ النشر","آخر تحديث"],"de":["Neuigkeiten","Veröffentlicht","Zuletzt aktualisiert"],"el":["Τι νέο υπάρχει","Δημοσίευση","Τελευταία ενημέρωση"],"es":["Novedades","Publicado","Última actualización"],"fa":["تازه‌ها","تاریخ انتشار","آخرین به‌روزرسانی"],"fr":["Nouveautés","Publié","Dernière mise à jour"],"he":["מה חדש","תאריך פרסום","עדכון אחרון"],"hi":["नया क्या है","प्रकाशन की तारीख","अंतिम अपडेट"],"id":["Terbaru","Diterbitkan","Terakhir diperbarui"],"ja":["新着情報","公開日","最終更新日"],"ko":["새 소식","게시일","최종 업데이트"],"nl":["Nieuw","Gepubliceerd","Laatst bijgewerkt"],"pl":["Nowości","Data publikacji","Ostatnia aktualizacja"],"pt":["Novidades","Publicado","Última atualização"],"ru":["Что нового","Опубликовано","Последнее обновление"],"sw":["Mapya","Imechapishwa","Sasisho la mwisho"],"tr":["Yenilikler","Yayımlanma tarihi","Son güncelleme"],"zh":["最新动态","发布","最后更新"]}};
+  const config={"id":"gold","projects":{"gold":{"root":"https://gold.mondiversi.me/","edition":"2027-01-02","items":["bank-deposits-and-guarantees.html"]}},"labels":{"it":["Novità","Pubblicato","Ultimo aggiornamento"],"en":["What’s new","Published","Last updated"],"ar":["الجديد","تاريخ النشر","آخر تحديث"],"de":["Neuigkeiten","Veröffentlicht","Zuletzt aktualisiert"],"el":["Τι νέο υπάρχει","Δημοσίευση","Τελευταία ενημέρωση"],"es":["Novedades","Publicado","Última actualización"],"fa":["تازه‌ها","تاریخ انتشار","آخرین به‌روزرسانی"],"fr":["Nouveautés","Publié","Dernière mise à jour"],"he":["מה חדש","תאריך פרסום","עדכון אחרון"],"hi":["नया क्या है","प्रकाशन की तारीख","अंतिम अपडेट"],"id":["Terbaru","Diterbitkan","Terakhir diperbarui"],"ja":["新着情報","公開日","最終更新日"],"ko":["새 소식","게시일","최종 업데이트"],"nl":["Nieuw","Gepubliceerd","Laatst bijgewerkt"],"pl":["Nowości","Data publikacji","Ostatnia aktualizacja"],"pt":["Novidades","Publicado","Última atualização"],"ru":["Что нового","Опубликовано","Последнее обновление"],"sw":["Mapya","Imechapishwa","Sasisho la mwisho"],"tr":["Yenilikler","Yayımlanma tarihi","Son güncelleme"],"zh":["最新动态","发布","最后更新"]},"resources":{"selector":"#main .hero .row","urls":{"it":"https://www.youtube.com/playlist?list=PLJqygjTXCXNI","en":"https://www.youtube.com/playlist?list=PLQ4KlMeZDX-w"},"labels":{"ar":"شاهد الشروحات","de":"Tutorials ansehen","el":"Δες τους οδηγούς","en":"Watch tutorials","es":"Ver tutoriales","fa":"تماشای آموزش‌ها","fr":"Voir les tutoriels","he":"צפו במדריכים","hi":"ट्यूटोरियल देखें","id":"Tonton tutorial","it":"Guarda i tutorial","ja":"解説動画を見る","ko":"튜토리얼 보기","nl":"Bekijk tutorials","pl":"Obejrzyj poradniki","pt":"Ver tutoriais","ru":"Смотреть уроки","sw":"Tazama mafunzo","tr":"Eğitimleri izle","zh":"观看教程"},"story":{"it":["Come ho riscoperto l’oro","Con la fronte aggrottata e la testa appoggiata al braccio, tornai a sfogliare il capitolo sulle materie prime. Fino a quel momento l’oro mi era sempre sembrato uno sfizio da ricchi.","Quando mi sembrava un lusso"],"en":["How I rediscovered gold","Frowning, my head resting on my arm, I turned back to the chapter on commodities. Until then, I’d always thought of gold as a luxury for the rich.","When gold seemed out of reach"],"de":["Wie ich Gold wiederentdeckte","Mit gerunzelter Stirn und dem Kopf auf dem Arm blätterte ich zum Kapitel über Rohstoffe zurück. Bis dahin war Gold für mich ein Luxus für Reiche gewesen.","Als mir Gold wie ein Luxus erschien"],"es":["Cómo redescubrí el oro","Con el ceño fruncido y la cabeza apoyada en el brazo, volví al capítulo sobre materias primas. Hasta entonces, el oro me había parecido un capricho de ricos.","Cuando el oro me parecía un lujo"],"fr":["Comment j’ai redécouvert l’or","Les sourcils froncés, la tête posée sur le bras, je suis revenu au chapitre sur les matières premières. Jusque-là, l’or me semblait un caprice de riches.","Quand l’or me paraissait un luxe"],"pt":["Como redescobri o ouro","Com a testa franzida e a cabeça apoiada no braço, voltei ao capítulo sobre matérias-primas. Até então, o ouro me parecia um capricho de gente rica.","Quando o ouro me parecia um luxo"],"nl":["Hoe ik goud herontdekte","Fronsend, met mijn hoofd op mijn arm, bladerde ik terug naar het hoofdstuk over grondstoffen. Tot dan toe leek goud me een luxe voor de rijken.","Toen goud me een luxe leek"],"pl":["Jak na nowo odkryłem złoto","Zmarszczyłem brwi i z głową opartą na ramieniu wróciłem do rozdziału o surowcach. Do tej pory złoto wydawało mi się zachcianką bogaczy.","Kiedy złoto wydawało mi się luksusem"],"ru":["Как я заново открыл для себя золото","Нахмурившись и положив голову на руку, я снова открыл главу о сырьевых товарах. До тех пор золото казалось мне прихотью богачей.","Когда золото казалось мне роскошью"],"el":["Πώς ανακάλυψα ξανά τον χρυσό","Συνοφρυωμένος, με το κεφάλι ακουμπισμένο στο χέρι μου, γύρισα στο κεφάλαιο για τις πρώτες ύλες. Μέχρι τότε ο χρυσός μού φαινόταν πολυτέλεια για πλούσιους.","Όταν ο χρυσός μού φαινόταν πολυτέλεια"],"tr":["Altını nasıl yeniden keşfettim","Kaşlarım çatık, başımı koluma dayamışken ham maddeler bölümüne geri döndüm. O zamana kadar altın bana hep zenginlere özgü bir lüks gibi gelmişti.","Altının bana lüks göründüğü günler"],"ar":["كيف أعدت اكتشاف الذهب","عقدت حاجبي وأسندت رأسي إلى ذراعي وعدت أتصفّح فصل السلع الأساسية. حتى ذلك الحين كنت أرى الذهب ترفًا لا يقدر عليه إلا الأثرياء.","حين كان الذهب يبدو لي ترفًا"],"fa":["چطور طلا را دوباره کشف کردم","با اخم و در حالی که سرم را روی بازویم گذاشته بودم، به فصل کالاهای پایه برگشتم. تا آن زمان طلا به نظرم تجملی مخصوص ثروتمندان بود.","وقتی طلا به نظرم کالایی لوکس بود"],"he":["איך גיליתי מחדש את הזהב","כיווצתי את המצח, השענתי את הראש על הזרוע וחזרתי לפרק על חומרי גלם. עד אז זהב נראה לי כמו מותרות לעשירים בלבד.","כשהזהב נראה לי כמו מותרות"],"hi":["मैंने सोने को नए नज़रिए से कैसे देखा","माथे पर शिकन थी और सिर बाँह पर टिका था। मैंने फिर से कच्चे माल वाला अध्याय खोला। तब तक मुझे लगता था कि सोना सिर्फ़ अमीरों का शौक है।","जब सोना मुझे विलासिता लगता था"],"id":["Bagaimana saya menemukan kembali emas","Sambil mengernyitkan dahi dan menyandarkan kepala di lengan, saya kembali membuka bab komoditas. Sebelumnya emas selalu tampak seperti kemewahan bagi orang kaya.","Ketika emas terasa seperti barang mewah"],"sw":["Jinsi nilivyoigundua dhahabu tena","Huku nimekunja uso na kuegemeza kichwa mkononi, nilirudi kwenye sura ya bidhaa ghafi. Hadi wakati huo niliona dhahabu kama anasa ya matajiri.","Dhahabu ilipoonekana kuwa anasa kwangu"],"ja":["金の価値を再発見した日","眉をひそめ、腕に頭を載せたまま、もう一度コモディティの章を開きました。それまで金はお金持ちだけのぜいたく品だと思っていました。","金がぜいたく品に思えた頃"],"ko":["금을 다시 발견한 날","미간을 찌푸리고 팔에 머리를 기댄 채 원자재에 관한 장을 다시 펼쳤습니다. 그전까지 금은 부자들만 누리는 사치품이라 여겼습니다.","금이 사치품으로 보이던 시절"],"zh":["我是怎样重新认识黄金的","我皱着眉头，把头枕在胳膊上，翻回了讲大宗商品的那一章。在那之前，我一直觉得黄金是有钱人才买得起的奢侈品。","当我还觉得黄金是奢侈品时"]}}};
   const root=document.documentElement;
   const mode=config.id, site=mode==='web', spec=config.projects[mode];
   const find=(sel,from=document)=>from.querySelector(sel);
@@ -100,6 +100,40 @@
       time.textContent=new Intl.DateTimeFormat(l,{day:'numeric',month:'long',year:'numeric',calendar:'gregory',timeZone:'UTC'}).format(new Date(time.dateTime+'T12:00:00Z'));
     }
   }
+  // Bind a single resource to each course landing page, including client-side navigation.
+  function resources(l){
+    const data=config.resources;
+    if(!data)return;
+    const target=find(data.selector);
+    if(!target)return;
+    const lang=l==='it'?'it':'en';
+    const link=(href,text,style='')=>{
+      const a=el('a',style);a.href=href;a.textContent=text;return a;
+    };
+    let a=find('.md-watch',mode==='assimil'?target.parentElement:target);
+    if(!a){
+      a=link('','','md-watch');
+      a.rel='noopener noreferrer';a.target='_blank';
+      a.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.7a1 1 0 0 1 1.5-.85l12 7.3a1 1 0 0 1 0 1.7l-12 7.3A1 1 0 0 1 7 19.3Z"/></svg><span></span>';
+      if(mode==='assimil')target.after(a);
+      else target.append(a);
+    }
+    const label=data.labels[l]||data.labels.en;
+    if(a.lastChild.textContent!==label)a.lastChild.textContent=label;
+    a.hreflang=lang;a.href=data.urls[lang];
+    if(mode!=='gold')return;
+    const hero=target.closest('.hero');
+    if(!hero||hero.nextElementSibling?.dataset.story===l)return;
+    const [title,excerpt,earlier]=data.story[l]||data.story.en;
+    const section=el('section','md-story');section.dataset.story=l;
+    const header=el('h2',''),p=el('p','');
+    header.append(link(l+'/how-i-rediscovered-gold.html',title));
+    p.textContent=excerpt;
+    section.append(header,p,link(l+'/when-gold-seemed-only-for-the-rich.html',earlier));
+    if(hero.nextElementSibling?.dataset.story)hero.nextElementSibling.remove();
+    hero.after(section);
+  }
+
   function sync(){
     const l=language(),word=config.labels[l][0];
     if(site){
@@ -123,6 +157,7 @@
       return;
     }
     projectHeader(l);
+    resources(l);
     const base=location.protocol==='file:'?new URL(mode==='gold'?'./':(location.pathname.match(/\/[a-z]{2}\/[^/]*$/)?'../':'./'),document.baseURI):new URL(spec.root,location);
     if(location.protocol!=='file:'&&base.origin!==location.origin){
       base.protocol=location.protocol;base.host=location.host;

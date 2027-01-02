@@ -109,3 +109,24 @@ body #featured-home .md-news-mini:before{content:'✦ '}
 #side nav .section a,#side nav .section summary,#side nav>a,#nav .modrow a,#nav .subnav a,#nav a.navhome{position:relative;padding-inline-end:24px}
 #side nav .section a>.md-spark,#side nav .section summary>.md-spark,#side nav>a>.md-spark,#nav .modrow a>.md-spark,#nav .subnav a>.md-spark,#nav a.navhome>.md-spark{position:absolute;inset-inline-end:5px;top:50%;transform:translateY(-50%);margin:0}
 
+
+/* Film links and first-person reading notes */
+body a.md-watch,body a.md-watch:visited{
+ display:inline-flex;align-items:center;justify-content:center;gap:.45em;max-inline-size:100%;
+ padding:.68em 1em;border:1px solid #fff4;border-radius:.72em;background:#982c2b;color:#fff;
+ font:inherit;font-weight:650;font-size:.94rem;line-height:1.28;text-decoration:none;
+ position:relative;z-index:1;box-sizing:border-box;box-shadow:0 2px 6px #0001;pointer-events:auto;
+}
+body a.md-watch:is(:hover,:focus-visible){background:#79201f;color:white;text-decoration:underline;text-underline-offset:3px}
+a.md-watch svg{width:1.12em;height:1.12em;fill:currentColor;flex:none}
+.course-cover>a.md-watch,.lead>a.md-watch,#ebraico>a.md-watch{margin-block:12px 0;justify-self:start}
+.hero .row:has(>.md-watch),.hero .actions:has(>.md-watch),.reader-actions:has(>.md-watch){flex-wrap:wrap}
+.md-story{margin-block:1.35rem 1.7rem;border-inline-start:3px solid #bf9147;background:color-mix(in srgb,#ce9848 9%,transparent);padding:clamp(16px,2.4vw,25px);border-radius:0 14px 14px 0;scroll-margin-block-start:8rem}
+:dir(rtl).md-story{border-radius:14px 0 0 14px}
+main .md-story h2{color:inherit;font-size:clamp(1.25rem,2.6vw,1.56rem);margin:0 0 .45em;line-height:1.25}
+main .md-story p{font-size:1.02rem;line-height:1.62;margin:0 0 .7em;max-width:70ch;color:inherit}
+main .md-story a{color:inherit;text-decoration:underline;text-underline-offset:.2em;text-decoration-color:#ba883f;font-weight:650}
+main .md-story a:hover{text-decoration-thickness:2px}
+@media print{body a.md-watch{display:none}}
+
+#ebraico>a.md-watch{display:flex;margin-inline:14px}
