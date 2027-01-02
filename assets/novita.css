@@ -1,0 +1,48 @@
+/* Mondiversi · current edition */
+.md-dates{display:flex;gap:.12rem 1rem;flex-wrap:wrap;font-size:.86rem;line-height:1.55;margin:.6rem 0 1rem;color:inherit;opacity:.87;font-weight:450;letter-spacing:normal;text-transform:none}
+.md-date time{font:inherit;font-variant-numeric:tabular-nums;white-space:nowrap;unicode-bidi:isolate}
+body .mv-header .mv-bar a.md-news,body header a.md-news,body #featured-home .md-news{
+  box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;gap:6px;min-height:34px;
+  padding:0 12px;border:1px solid #e8ab32;border-radius:22px;color:#4b3005;background:linear-gradient(112deg,#fff1ad 3%,#ffcd58 78%,#ffdf78);
+  text-decoration:none;font:680 14px/1.2 system-ui,sans-serif;letter-spacing:normal;box-shadow:0 1px 5px #b1750020;white-space:nowrap;
+}
+.md-news svg,body .mv-bar .mv-tools .md-news svg{display:block;width:17px;height:17px;flex:none;fill:#935003;stroke:none;filter:drop-shadow(0 1px 0 #fff6);animation:md-shine 4.8s ease-in-out infinite}
+@keyframes md-shine{0%,74%,100%{transform:scale(1)}85%{transform:scale(1.13) rotate(9deg);filter:drop-shadow(0 0 3px #fff)}}
+body a.md-news:hover{filter:brightness(1.06);text-decoration:none}
+body a.md-news:focus-visible{outline:3px solid #248ed8;outline-offset:3px}
+#side a.md-changed,#nav a.md-changed,#nav button.md-changed,.cardlist a.md-changed,.listingGrid a.md-changed,.md-changed.tripCard,.md-changed.row,.md-changed.subject,.card.md-changed{position:relative}
+body .md-spark{display:inline-block;flex:none;margin-inline-start:auto;align-self:center;line-height:1;font-size:16px;width:1em;text-align:center;pointer-events:none;color:#b27600;text-shadow:0 0 5px #ffbd3533}
+body .md-spark::after{content:"✦"}
+body .md-changed .md-spark{margin-inline-start:.35em}
+body .md-latest{box-shadow:inset 0 0 0 1.5px #dd9f2ba8!important;background-image:linear-gradient(#ffbd3524,#ffbd3524)!important;border-radius:9px}
+body .md-changed:is(.row,.subject,.tripCard,.card){outline:2px solid #d59a34;outline-offset:-1px;scroll-margin-block-start:100px}
+body .md-changed:is(.row,.subject,.tripCard,.card)>.md-spark{position:absolute;inset-block-start:7px;inset-inline-end:7px;width:26px;height:26px;padding:4px;border-radius:50%;background:#ffde79;color:#723c00}
+body .md-changed.row>.md-spark{inset-inline-start:5px;inset-inline-end:auto;top:50%;transform:translateY(-50%);margin:0}
+body .md-changed.row{padding-inline-start:40px}
+body .md-changed.row:target{outline:3px solid #c78000}
+#side .section summary .md-spark,#nav .modrow .md-spark{min-width:0;margin-inline-start:auto;color:#ae7302}
+:is([data-theme=dark],[data-color=dark],.dark) .md-spark,:is([data-theme=dark],[data-color=dark],.dark) #side .section summary .md-spark,:is([data-theme=dark],[data-color=dark],.dark) #nav .modrow .md-spark{color:#ffd468}
+body #featured-home .featured-card-top:has(.md-news){width:100%;align-self:stretch}
+body #featured-home .featured-card-top .md-news{font-size:.77rem;min-height:27px;padding:3px 9px;margin-inline-start:auto;gap:4px}
+body #featured-home .md-news svg{height:15px;width:15px}
+body #featured-home .md-news-mini{margin-inline-start:7px;color:#ffde79;font-weight:700}
+body #featured-home .md-news-mini:before{content:'✦ '}
+@container featured-card (max-width:255px){body #featured-home .featured-card-top .md-news{padding:4px 6px}#featured-home .md-news span{display:none}}
+@media(max-width:1180px){
+  body .mv-header .mv-bar a.md-news,body header a.md-news{width:34px;height:34px;padding:0;gap:0}
+  header a.md-news span{display:none}
+}
+@media(max-width:550px){
+  body .mv-header .mv-bar .mv-tools,header .toptools:has(.md-news){gap:2px}
+  body .mv-header .mv-bar a.md-news,body header a.md-news{width:29px;height:29px;min-height:29px}
+  body header:has(.md-news) .mv-bar{gap:4px;padding-inline:5px}
+}
+@media(max-width:348px){
+ body header:has(.md-news) .mv-home strong,body header:has(.md-news) .brand strong{display:none}
+}
+@media(prefers-reduced-motion:reduce){.md-news svg{animation:none!important}}
+@media print{.md-news,.md-spark{display:none!important}}
+/* Reserve space before restoring the scroll position, including on slow connections. */
+#side nav .section a,#side nav .section summary,#side nav>a,#nav .modrow a,#nav .subnav a,#nav a.navhome{position:relative;padding-inline-end:24px}
+#side nav .section a>.md-spark,#side nav .section summary>.md-spark,#side nav>a>.md-spark,#nav .modrow a>.md-spark,#nav .subnav a>.md-spark,#nav a.navhome>.md-spark{position:absolute;inset-inline-end:5px;top:50%;transform:translateY(-50%);margin:0}
+
